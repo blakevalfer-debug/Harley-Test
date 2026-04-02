@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glean × Harley-Davidson | Strategic Partnership</title>
+    <style>
+        :root {
+            --accent: #4F46E5;
+            --accent-light: #EEF2FF;
+            --accent-dark: #3730A3;
+            --bg: #FFFFFF;
+            --bg-alt: #F9FAFB;
+            --text: #111827;
+            --text-secondary: #6B7280;
+            --border: #E5E7EB;
+            --success: #059669;
+            --warning: #D97706;
+            --danger: #DC2626;
+            --card-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+            --card-shadow-hover: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+        }
+        nav .nav-inner {
+            max-width: 1200px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            height: 60px;
+        }
+        nav .logo { font-weight: 700; font-size: 1rem; color: var(--accent); letter-spacing: -0.02em; }
+        nav .logo span { color: var(--text); }
+        nav ul { list-style: none; display: flex; gap: 1.5rem; }
+        nav ul li a {
+            text-decoration: none; color: var(--text-secondary); font-size: 0.82rem;
+            font-weight: 500; transition: color 0.2s;
+        }
+        nav ul li a:hover { color: var(--accent); }
+
+        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 4px; }
+        .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); transition: 0.3s; }
+
+        /* HERO */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, #F9FAFB 0%, #EEF2FF 100%);
+        }
+        .hero .tag {
+            display: inline-block; background: var(--accent-light); color: var(--accent);
+            font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.8rem;
+            border-radius: 100px; margin-bottom: 1.2rem; letter-spacing: 0.04em; text-transform: uppercase;
+        }
+        .hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 800;
+            letter-spacing: -0.03em; line-height: 1.15; max-width: 800px; margin: 0 auto 1.2rem;
+        }
+        .hero h1 em { font-style: normal; color: var(--accent); }
+        .hero p.sub {
+            font-size: 1.05rem; color: var(--text-secondary); max-width: 640px; margin: 0 auto 2rem;
+        }
+        .hero .quote-box {
+            max-width: 700px; margin: 0 auto;
+            background: #fff; border-left: 4px solid var(--accent);
+            padding: 1.2rem 1.5rem; border-radius: 0 8px 8px 0;
+            text-align: left; box-shadow: var(--card-shadow);
+        }
+        .hero .quote-box p { font-size: 0.95rem; font-style: italic; color: var(--text); }
+        .hero .quote-box cite { display: block; margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-secondary); font-style: normal; font-weight: 600; }
+
+        /* SECTIONS */
+        section { padding: 5rem 2rem; }
+        section.alt { background: var(--bg-alt); }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-tag {
+            display: inline-block; font-size: 0.7rem; font-weight: 700;
+            color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800;
+            letter-spacing: -0.02em; margin-bottom: 0.6rem;
+        }
+        .section-sub { color: var(--text-secondary); font-size: 0.95rem; max-width: 600px; margin-bottom: 2.5rem; }
+
+        /* CARDS */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .card {
+            background: #fff; border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.8rem; transition: box-shadow 0.3s, transform 0.2s;
+        }
+        .card:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-2px); }
+        .card .card-icon {
+            width: 40px; height: 40px; border-radius: 10px; background: var(--accent-light);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; margin-bottom: 1rem;
+        }
+        .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .card p { font-size: 0.85rem; color: var(--text-secondary); }
+        .card ul { list-style: none; margin-top: 0.8rem; }
+        .card ul li {
+            font-size: 0.84rem; color: var(--text-secondary); padding: 0.35rem 0;
+            border-bottom: 1px solid #F3F4F6; display: flex; align-items: flex-start; gap: 0.5rem;
+        }
+        .card ul li:last-child { border-bottom: none; }
+        .card ul li::before { content: "→"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+        /* WHY GLEAN */
+        .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+        .why-block { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+        .why-block h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--accent-dark); }
+        .why-block p, .why-block li { font-size: 0.85rem; color: var(--text-secondary); }
+        .why-block ul { list-style: none; }
+        .why-block ul li { padding: 0.3rem 0; display: flex; gap: 0.4rem; }
+        .why-block ul li::before { content: "•"; color: var(--accent); font-weight: 700; }
+
+        /* GLEAN INTRO */
+        .glean-intro {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: #fff; border-radius: 12px; padding: 2rem; margin-bottom: 2rem;
+        }
+        .glean-intro h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .glean-intro p { font-size: 0.88rem; opacity: 0.92; }
+
+        /* USE CASES */
+        .uc-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .uc-tab {
+            padding: 0.5rem 1rem; border-radius: 100px; border: 1px solid var(--border);
+            background: #fff; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+            transition: all 0.2s; color: var(--text-secondary);
+        }
+        .uc-tab.active, .uc-tab:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .uc-panel { display: none; }
+        .uc-panel.active { display: block; }
+        .uc-item {
+            background: #fff; border: 1px solid var(--border); border-radius: 10px;
+            padding: 1.3rem; margin-bottom: 1rem;
+        }
+        .uc-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .uc-item .query {
+            background: #F9FAFB; border-radius: 6px; padding: 0.6rem 0.8rem;
+            font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.8rem;
+            color: var(--accent-dark); margin: 0.5rem 0; border-left: 3px solid var(--accent);
+        }
+        .uc-item .impact { font-size: 0.82rem; color: var(--success); font-weight: 600; margin-top: 0.4rem; }
+        .uc-item p { font-size: 0.84rem; color: var(--text-secondary); }
+
+        /* DIFFERENTIATORS */
+        .diff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .diff-item {
+            text-align: center; padding: 1.2rem 0.8rem; background: #fff;
+            border: 1px solid var(--border); border-radius: 10px;
+        }
+        .diff-item .num { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+        .diff-item .label { font-size: 0.75rem; color: var(--text-secondary); font-weight: 500; margin-top: 0.2rem; }
+
+        /* CASE STUDIES */
+        .cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+        .cs-card {
+            background: #fff; border: 1px solid var(--border); border-radius: 12px;
+            overflow: hidden; cursor: pointer; transition: box-shadow 0.3s;
+        }
+        .cs-card:hover { box-shadow: var(--card-shadow-hover); }
+        .cs-card .cs-header {
+            padding: 1.2rem 1.5rem; background: var(--accent-light);
+            border-bottom: 1px solid var(--border);
+        }
+        .cs-card .cs-header h4 { font-size: 0.95rem; font-weight: 700; color: var(--accent-dark); }
+        .cs-card .cs-header .cs-tag {
+            font-size: 0.7rem; font-weight: 600; color: var(--accent);
+            text-transform: uppercase; letter-spacing: 0.05em;
+        }
+        .cs-card .cs-body { padding: 1.2rem 1.5rem; }
+        .cs-card .cs-body p { font-size: 0.84rem; color: var(--text-secondary); }
+        .cs-card .cs-detail { display: none; padding: 0 1.5rem 1.2rem; }
+        .cs-card .cs-detail p { font-size: 0.84rem; color: var(--text-secondary); }
+        .cs-card .cs-detail ul { list-style: none; margin-top: 0.5rem; }
+        .cs-card .cs-detail ul li { font-size: 0.82rem; color: var(--text-secondary); padding: 0.25rem 0; }
+        .cs-card .cs-detail ul li::before { content: "✓ "; color: var(--success); font-weight: 700; }
+        .cs-card .cs-toggle {
+            display: block; text-align: center; padding: 0.6rem;
+            font-size: 0.78rem; color: var(--accent); font-weight: 600;
+            border-top: 1px solid var(--border); transition: background 0.2s;
+        }
+        .cs-card .cs-toggle:hover { background: var(--accent-light); }
+
+        /* DEPT CARDS */
+        .dept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 1.5rem; }
+        .dept-card {
+            background: #fff; border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.8rem; position: relative; overflow: hidden;
+        }
+        .dept-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: var(--accent);
+        }
+        .dept-card .dept-name {
+            font-size: 1rem; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.03em; margin-bottom: 0.2rem;
+        }
+        .dept-card .dept-mandate { font-size: 0.8rem; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+        .dept-card h5 {
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 0.06em; color: var(--text-secondary); margin: 1rem 0 0.4rem;
+        }
+        .dept-card ul { list-style: none; }
+        .dept-card ul li {
+            font-size: 0.84rem; color: var(--text-secondary); padding: 0.3rem 0;
+            display: flex; gap: 0.4rem; align-items: flex-start;
+        }
+        .dept-card ul.kpi li::before { content: "📊"; flex-shrink: 0; }
+        .dept-card ul.breaks li::before { content: "⚠️"; flex-shrink: 0; }
+        .dept-card ul.impact li::before { content: "💰"; flex-shrink: 0; }
+
+        /* ROI CALCULATOR */
+        .roi-calc {
+            background: #fff; border: 1px solid var(--border); border-radius: 12px;
+            padding: 2rem; max-width: 800px; margin: 0 auto;
+        }
+        .roi-calc h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 1.5rem; text-align: center; }
+        .roi-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 2rem; }
+        .roi-field label {
+            display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);
+            margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.04em;
+        }
+        .roi-field input {
+            width: 100%; padding: 0.6rem 0.8rem; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+            transition: border-color 0.2s; outline: none;
+        }
+        .roi-field input:focus { border-color: var(--accent); }
+        .roi-field .hint { font-size: 0.72rem; color: var(--text-secondary); margin-top: 0.2rem; }
+        .roi-results {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+            padding-top: 1.5rem; border-top: 2px solid var(--accent-light);
+        }
+        .roi-stat { text-align: center; }
+        .roi-stat .val { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
+        .roi-stat .lbl { font-size: 0.75rem; color: var(--text-secondary); font-weight: 500; }
+
+        /* FOOTER */
+        footer {
+            padding: 2rem; text-align: center; border-top: 1px solid var(--border);
+            font-size: 0.78rem; color: var(--text-secondary);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav ul { display: none; position: absolute; top: 60px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 1rem 2rem; border-bottom: 1px solid var(--border); }
+            nav ul.open { display: flex; }
+            .hamburger { display: flex; }
+            .why-grid { grid-template-columns: 1fr; }
+            .dept-grid { grid-template-columns: 1fr; }
+            .roi-inputs { grid-template-columns: 1fr; }
+            .roi-results { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <div class="logo">Glean <span>× Harley-Davidson</span></div>
+        <div class="hamburger" onclick="document.querySelector('nav ul').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+        <ul>
+            <li><a href="#initiative">Strategic Initiative</a></li>
+            <li><a href="#why">Why Glean</a></li>
+            <li><a href="#usecases">Use Cases</a></li>
+            <li><a href="#casestudies">Case Studies</a></li>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#roi">Business Impact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO / STRATEGIC INITIATIVE -->
+<section class="hero" id="initiative">
+    <div class="tag">Strategic Partnership Opportunity</div>
+    <h1>Make the people who stayed <em>2× more productive</em> before the next earnings call</h1>
+    <p class="sub">Harley-Davidson's WireForward reset demands a leaner, faster workforce. Glean is the missing infrastructure layer that connects every system, preserves institutional knowledge, and delivers measurable AI ROI in weeks — not months.</p>
+    <div class="quote-box">
+        <p>"Corporate overhead, manufacturing capacity, and overall operating expenses are structured for significantly higher volumes than current demand."</p>
+        <cite>— Artie Starrs, CEO, Harley-Davidson (March 2026)</cite>
+    </div>
+</section>
+
+<!-- WHY GLEAN -->
+<section class="alt" id="why">
+    <div class="container">
+        <span class="section-tag">The Opportunity</span>
+        <h2 class="section-title">Why Glean for Harley-Davidson?</h2>
+        <p class="section-sub">Harley-Davidson doesn't have an AI strategy problem — they have a knowledge fragmentation problem that makes every other initiative more expensive and slower.</p>
+
+        <div class="glean-intro">
+            <h4>What is Glean?</h4>
+            <p>Glean is the enterprise AI platform that connects to all the tools in your tech stack — Microsoft 365, Salesforce, Jira, Figma, and 100+ more — so every employee can instantly find information, generate content, and automate workflows. Enterprise-grade permissions, no data leakage, deployed in 2–4 weeks.</p>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-block">
+                <h4>Current Challenges</h4>
+                <ul>
+                    <li>Engineers spend ~33% of their week on documentation across disconnected tools</li>
+                    <li>March 2026 layoffs removed institutional knowledge with no transfer mechanism</li>
+                    <li>Revenue down 14% YoY ($4.47B) — HDMC motorcycle segment posted a $29M operating loss</li>
+                    <li>Knowledge siloed across Microsoft 365, Salesforce, Jira, and Figma with no unified search</li>
+                    <li>Active AI evaluation (VP Digital Intelligence & AI) but no enterprise AI assistant deployed</li>
+                </ul>
+            </div>
+            <div class="why-block">
+                <h4>How Glean Solves Them</h4>
+                <ul>
+                    <li>Unified search across all confirmed systems — Microsoft 365, Salesforce, Jira, Figma — in seconds</li>
+                    <li>Preserves institutional knowledge: every document, decision, and conversation is searchable forever</li>
+                    <li>Reclaims 8+ hours/week per knowledge worker — equivalent to $118M/year in productivity</li>
+                    <li>Knowledge graph connects people, documents, and projects across all systems</li>
+                    <li>Built-in AI governance, permissions, and audit trails — addresses their #1 intent signal</li>
+                </ul>
+            </div>
+            <div class="why-block">
+                <h4>Why Now?</h4>
+                <ul>
+                    <li>New CEO (Artie Starrs, Oct 2025) running comprehensive strategic review — WireForward announcement May 2026</li>
+                    <li>Layoffs just happened March 23, 2026 — knowledge preservation is urgent</li>
+                    <li>Intent signals are Hot & Rising across Agentic AI, AI governance, AI strategy</li>
+                    <li>External cost consultants reviewing operations — Glean delivers ROI in weeks vs. 12–18 month tool consolidation</li>
+                    <li>Return-to-office mandate creating surge in collaboration tool demand</li>
+                </ul>
+            </div>
+            <div class="why-block">
+                <h4>Why Anything?</h4>
+                <ul>
+                    <li>~3,800 knowledge workers losing 8+ hrs/week to information search = 760 FTE equivalents doing nothing but searching</li>
+                    <li>Every departed employee's knowledge is now inaccessible — and the problem compounds daily</li>
+                    <li>Competitors (Indian, BMW, Japanese OEMs) are accelerating while H-D's product cycles slow</li>
+                    <li>Microsoft Copilot can't search Salesforce or Jira; Agentforce can't search SharePoint or Figma — only Glean connects everything</li>
+                    <li>Board needs tangible AI wins before next earnings call — Glean deploys in 2–4 weeks</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- USE CASES -->
+<section id="usecases">
+    <div class="container">
+        <span class="section-tag">Glean in Action</span>
+        <h2 class="section-title">Use Cases: Glean Assistant & Agents</h2>
+        <p class="section-sub">High-ROI, cross-system workflows that span Microsoft 365, Salesforce, Jira, and Figma — deployed in weeks.</p>
+
+        <!-- Differentiators -->
+        <div class="diff-grid">
+            <div class="diff-item"><div class="num">100+</div><div class="label">Native Connectors</div></div>
+            <div class="diff-item"><div class="num">Deep</div><div class="label">Connector Depth (full content, not just metadata)</div></div>
+            <div class="diff-item"><div class="num">🔒</div><div class="label">Permissions-Aware (inherits from source systems)</div></div>
+            <div class="diff-item"><div class="num">🧠</div><div class="label">Knowledge Graph (cross-system relationships)</div></div>
+            <div class="diff-item"><div class="num">🤖</div><div class="label">Model Agnostic (best LLM for each task)</div></div>
+            <div class="diff-item"><div class="num">MCP</div><div class="label">MCP & 3rd Party Actions</div></div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <div class="uc-tabs">
+                <div class="uc-tab active" onclick="showUC('eng')">Engineering</div>
+                <div class="uc-tab" onclick="showUC('mkt')">Marketing</div>
+                <div class="uc-tab" onclick="showUC('it')">IT & Digital</div>
+                <div class="uc-tab" onclick="showUC('sales')">Sales & Dealers</div>
+            </div>
+
+            <!-- ENGINEERING -->
+            <div class="uc-panel active" id="uc-eng">
+                <div class="uc-item">
+                    <h4>Instant Technical Knowledge Retrieval</h4>
+                    <div class="query">"What thermal analysis was done on the Milwaukee-Eight 117 exhaust system in 2024?"</div>
+                    <p>Glean searches across SharePoint docs, Jira tickets, and Teams conversations to surface the specific analysis, conclusions, and owner.</p>
+                    <div class="impact">⚡ Saves 30–60 min per search × 100+ engineers × multiple times/week</div>
+                </div>
+                <div class="uc-item">
+                    <h4>Post-Layoff Knowledge Preservation Agent</h4>
+                    <div class="query">"What design decisions did [departed engineer] make on the Sprint powertrain project?"</div>
+                    <p>Glean agent compiles all contributions across Jira comments, SharePoint documents, Figma reviews, and Teams messages.</p>
+                    <div class="impact">⚡ Prevents knowledge loss that could delay WireForward launches by weeks/months</div>
+                </div>
+                <div class="uc-item">
+                    <h4>Engineering Onboarding Accelerator</h4>
+                    <div class="query">"Catch me up on the current status, key decisions, and open issues on the RMCR concept project"</div>
+                    <p>Synthesizes Jira epics, SharePoint specs, Figma mockups, and recent Teams discussions into a structured briefing.</p>
+                    <div class="impact">⚡ Reduces new engineer ramp from ~6–9 months to 3–4 months</div>
+                </div>
+                <div class="uc-item">
+                    <h4>Quality Investigation Automation</h4>
+                    <div class="query">"Find all engineering changes, test failures, and supplier issues related to the front fork assembly — past 12 months"</div>
+                    <p>Pulls from Jira defect tickets, SharePoint quality reports, and email correspondence with suppliers.</p>
+                    <div class="impact">⚡ Accelerates root cause analysis from days to hours — reducing recall risk</div>
+                </div>
+            </div>
+
+            <!-- MARKETING -->
+            <div class="uc-panel" id="uc-mkt">
+                <div class="uc-item">
+                    <h4>Campaign Intelligence Assistant</h4>
+                    <div class="query">"What marketing campaigns targeting riders under 35 generated the highest lead conversion in the past 2 years?"</div>
+                    <p>Searches Salesforce campaign data, SharePoint creative briefs, and performance decks to deliver a ranked answer with sources.</p>
+                    <div class="impact">⚡ Eliminates half-day analyst exercises — enables real-time data-driven decisions</div>
+                </div>
+                <div class="uc-item">
+                    <h4>Dealer Enablement Content Agent</h4>
+                    <div class="query">"Create a dealer toolkit for the Sprint launch including specs, competitive positioning, and approved imagery"</div>
+                    <p>Assembles content from SharePoint (specs), Salesforce (competitive intel), and Figma (approved creative) into a structured package.</p>
+                    <div class="impact">⚡ Reduces dealer enablement creation from 1–2 weeks to hours across 1,174 dealers</div>
+                </div>
+                <div class="uc-item">
+                    <h4>Brand Guidelines Q&A</h4>
+                    <div class="query">"Can we use the bar-and-shield logo on a co-branded dealer event banner? What are the requirements?"</div>
+                    <p>Surfaces the relevant brand guideline section from SharePoint with specific rules and examples.</p>
+                    <div class="impact">⚡ Eliminates 80%+ of brand compliance inquiries to the Brand team</div>
+                </div>
+            </div>
+
+            <!-- IT -->
+            <div class="uc-panel" id="uc-it">
+                <div class="uc-item">
+                    <h4>AI-Powered IT Self-Service</h4>
+                    <div class="query">"How do I set up VPN access for the Milwaukee office?" / "What's our password reset policy?"</div>
+                    <p>Surfaces IT knowledge base articles instantly, reducing ticket volume and wait times.</p>
+                    <div class="impact">⚡ Deflects 40%+ of Tier 1 IT tickets — saves $2M+/year in support costs</div>
+                </div>
+            </div>
+
+            <!-- SALES -->
+            <div class="uc-panel" id="uc-sales">
+                <div class="uc-item">
+                    <h4>Dealer Performance Intelligence</h4>
+                    <div class="query">"Which dealers in the Midwest had the highest service revenue growth but declining new unit sales last quarter?"</div>
+                    <p>Combines Salesforce dealer data with SharePoint performance reports for instant cross-system analysis.</p>
+                    <div class="impact">⚡ Turns 2-day analyst request into a 30-second query</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>Confidential — Prepared for Harley-Davidson by Glean | April 2026</p>
+</footer>
+
+<script>
+function showUC(id) {
+    document.querySelectorAll('.uc-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.uc-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('uc-' + id).classList.add('active');
+    event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
